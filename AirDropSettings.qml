@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "components"
 
 PluginSettings {
@@ -26,7 +27,7 @@ PluginSettings {
         defaultValue: "10m"
         options: [{label: "10 minutes", value: "10m"}, {label: "Receive once", value: "once"}, {label: "30 minutes", value: "30m"}]
     }
-    DankTextField {
+    DTextField {
         id: deviceName
         width: parent.width
         text: root.controller?.backend.name || ""
@@ -34,7 +35,7 @@ PluginSettings {
         maximumLength: 63
         enabled: root.editable
     }
-    DankButton {
+    DButton {
         text: "Apply device name"
         enabled: root.editable && deviceName.text.trim().length > 0 && deviceName.text !== root.controller.backend.name
         onClicked: root.controller.act("name", {name: deviceName.text})
@@ -43,12 +44,12 @@ PluginSettings {
         text: "Download folder: " + (root.controller?.backend.dir || "Checking…")
             + "\nChanging the folder through Omdrop rewrites a receiver service drop-in. Folder changes are unavailable to preserve your existing service."
     }
-    DankButton { text: "Open Downloads"; enabled: !!root.controller; onClicked: root.controller.openDownloads() }
+    DButton { text: "Open Downloads"; enabled: !!root.controller; onClicked: root.controller.openDownloads() }
     DetailText {
         text: "Visibility: " + (root.controller?.backend.visibility || "Checking…")
             + "\nEveryone is the verified mode for this self-signed identity. Contacts Only depends on Apple identity capabilities and is not offered here."
     }
-    DankButton {
+    DButton {
         text: "Use Everyone"
         enabled: root.editable && root.controller.backend.visibility !== "everyone"
         onClicked: root.controller.act("everyone")
@@ -73,7 +74,7 @@ PluginSettings {
         options: [{label: "10 seconds", value: "10"}, {label: "15 seconds", value: "15"}, {label: "30 seconds", value: "30"}, {label: "60 seconds", value: "60"}]
     }
     DetailText { text: "Nearby devices refresh automatically every 5 seconds while files are selected. Device names are resolved only when requested." }
-    DankButton { text: "Run read-only diagnostics"; enabled: !!root.controller; onClicked: root.controller.diagnose() }
+    DButton { text: "Run read-only diagnostics"; enabled: !!root.controller; onClicked: root.controller.diagnose() }
     DetailText {
         visible: root.controller?.diagnostics !== null && root.controller?.diagnostics !== undefined
         text: root.controller?.diagnostics?.ok ? (root.controller.diagnostics.issues.join("\n") || "No prerequisite problem reported.") + "\n" + root.controller.diagnostics.note : root.controller?.diagnostics?.error || ""

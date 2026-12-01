@@ -4,6 +4,7 @@ import QtQuick.Controls as Controls
 import Quickshell
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 FloatingWindow {
     id: root
@@ -65,7 +66,7 @@ FloatingWindow {
             color: Theme.surfaceVariantText
             wrapMode: Text.Wrap
         }
-        DankButton { text: "Cancel file selection"; onClicked: root.complete("cancelled", [], "") }
+        DButton { text: "Cancel file selection"; onClicked: root.complete("cancelled", [], "") }
     }
     FileDialog {
         id: chooser
