@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -21,7 +22,7 @@ Rectangle {
     Accessible.onPressAction: chosen()
     Keys.onSpacePressed: chosen()
     Keys.onReturnPressed: chosen()
-    DankIcon {
+    DIcon {
         id: deviceIcon
         objectName: "deviceIcon"
         anchors.left: parent.left
@@ -56,7 +57,7 @@ Rectangle {
             color: Theme.surfaceVariantText
         }
     }
-    DankIcon {
+    DIcon {
         id: selectionIcon
         objectName: "selectionIcon"
         anchors.right: parent.right

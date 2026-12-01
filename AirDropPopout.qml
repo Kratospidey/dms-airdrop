@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "components"
 
 PopoutComponent {
@@ -29,7 +30,7 @@ PopoutComponent {
     Component.onCompleted: syncVisibility()
     Component.onDestruction: { if (observedController) observedController.setPopoutVisible(root, false); }
 
-    DankFlickable {
+    DFlickable {
         id: scroll
         objectName: "airDropScroll"
         width: parent.width
@@ -54,7 +55,7 @@ PopoutComponent {
                     y: Theme.spacingM
                     width: parent.width - Theme.spacingM * 2
                     spacing: Theme.spacingM
-                    DankIcon {
+                    DIcon {
                         id: statusIcon
                         name: root.ready && controller.active ? "wifi_tethering" : "wifi_tethering"
                         size: Theme.iconSizeLarge
@@ -86,7 +87,7 @@ PopoutComponent {
                 text: controller?.error || controller?.snapshot.error || "The receiver and radio disagree. Refresh status or check diagnostics."
                 color: Theme.error
             }
-            DankButton {
+            DButton {
                 visible: root.ready && ((!controller.snapshot.ok && !!controller.snapshot.error) || controller.error.indexOf("picker") >= 0)
                 text: "Setup guide"
                 iconName: "help_outline"
@@ -95,14 +96,14 @@ PopoutComponent {
             Flow {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: controller?.pickerState === "opening" ? "Opening picker…" : controller?.pickerActive ? "Show file picker" : controller?.selecting ? "Checking files…" : controller?.selectedFiles.length > 0 ? "Change Files" : "Send Files"
                     iconName: "upload"
                     enabled: root.ready && controller.canPickFiles
                     onClicked: controller.pickFiles()
                 }
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: root.ready && controller.active ? "Turn Off" : "Receive Files"
                     iconName: root.ready && controller.active ? "stop" : "download"
@@ -117,7 +118,7 @@ PopoutComponent {
                 visible: root.ready && controller.pickerActive
                 text: "Choose files in the separate window. If it is hidden, use Show file picker, or cancel and try again."
             }
-            DankButton {
+            DButton {
                 visible: root.ready && controller.pickerActive
                 text: "Cancel file selection"
                 onClicked: controller.cancelPicker()
@@ -133,14 +134,14 @@ PopoutComponent {
             Flow {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: "Receiving options"
                     backgroundColor: Theme.surfaceContainerHigh
                     textColor: Theme.surfaceText
                     onClicked: root.receiveOptions = !root.receiveOptions
                 }
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: "Downloads"
                     iconName: "folder_open"
@@ -154,7 +155,7 @@ PopoutComponent {
                 visible: root.receiveOptions && root.stackActions
                 text: "Receiving window"
             }
-            DankDropdown {
+            DDropdown {
                 visible: root.receiveOptions
                 width: parent.width
                 text: root.stackActions ? "" : "Receiving window"
@@ -167,7 +168,7 @@ PopoutComponent {
                     root.duration = value === "Receive once" ? "once" : value === "30 minutes" ? "30m" : "10m";
                 }
             }
-            DankTextField {
+            DTextField {
                 id: customMinutes
                 width: parent.width
                 visible: root.receiveOptions && root.customDuration
@@ -176,7 +177,7 @@ PopoutComponent {
                 maximumLength: 2
                 validator: IntValidator { bottom: 1; top: 60 }
             }
-            DankButton {
+            DButton {
                 visible: root.receiveOptions && root.ready && controller.active && !controller.busy
                 text: "Start selected window"
                 iconName: "more_time"
@@ -211,7 +212,7 @@ PopoutComponent {
                 visible: root.ready && controller.selectedFiles.length === 0
                 text: "Choose files first, then select a nearby device and send."
             }
-            DankButton {
+            DButton {
                 visible: root.ready && controller.selectedFiles.length > 0 && !controller.backend.visible
                 text: "Retry discovery"
                 enabled: root.ready && controller.canAct
@@ -226,7 +227,7 @@ PopoutComponent {
                 text: controller?.sessionMessage || ""
                 color: Theme.error
             }
-            DankButton {
+            DButton {
                 visible: root.ready && controller.error.indexOf("picker") >= 0 && !controller.pickerActive
                 text: "Use basic file picker"
                 enabled: root.ready && controller.canPickFiles
@@ -248,14 +249,14 @@ PopoutComponent {
             Flow {
                 spacing: Theme.spacingS
                 width: parent.width
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: "Refresh"
                     iconName: "refresh"
                     enabled: root.ready && controller.canAct && controller.backend.visible === true && !controller.scanning
                     onClicked: controller.discover()
                 }
-                DankButton {
+                DButton {
                     width: root.stackActions ? parent.width : (parent.width - parent.spacing) / 2
                     text: "Resolve names"
                     enabled: root.ready && controller.canAct && controller.backend.visible === true && !controller.scanning && controller.now - controller.lastNames >= 30000
@@ -284,13 +285,13 @@ PopoutComponent {
                 width: parent.width
                 visible: root.ready && controller.selectedFiles.length > 0
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: "Send to device"
                     iconName: "send"
                     enabled: root.ready && controller.canSend
                     onClicked: controller.send()
                 }
-                DankButton { text: "Cancel"; enabled: !controller.busy; onClicked: controller.clearSelection() }
+                DButton { text: "Cancel"; enabled: !controller.busy; onClicked: controller.clearSelection() }
             }
             DetailText {
                 visible: root.ready && controller.selectedFiles.length > 0
@@ -347,11 +348,11 @@ PopoutComponent {
                         width: parent.width
                         visible: root.ready && !controller.busy
                         spacing: Theme.spacingS
-                        DankButton {
+                        DButton {
                             text: "Dismiss"
                             onClicked: controller.dismissedId = controller.job.id
                         }
-                        DankButton {
+                        DButton {
                             visible: controller?.job.action === "send" && controller?.job.state !== "complete"
                             text: "Choose files again"
                             enabled: root.ready && controller.canPickFiles
@@ -363,8 +364,8 @@ PopoutComponent {
             Flow {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankButton { text: "Check status"; enabled: root.ready; onClicked: controller.refresh() }
-                DankButton { text: "Diagnostics"; enabled: root.ready; onClicked: controller.diagnose() }
+                DButton { text: "Check status"; enabled: root.ready; onClicked: controller.refresh() }
+                DButton { text: "Diagnostics"; enabled: root.ready; onClicked: controller.diagnose() }
             }
             DetailText {
                 visible: root.ready && controller.diagnostics !== null

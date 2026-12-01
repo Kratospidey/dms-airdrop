@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -35,7 +36,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 name: root.icon
                 size: root.iconSize
                 color: root.tint
@@ -52,7 +53,7 @@ PluginComponent {
         }
     }
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: root.icon
             size: root.iconSize
             color: root.tint
@@ -74,5 +75,5 @@ PluginComponent {
             tooltip.show(root.controller?.tooltip || "AirDrop — Checking AirDrop status", pos.x, pos.y + 8, root.parentScreen);
         }
     }
-    DankTooltip { id: tooltip }
+    DTooltip { id: tooltip }
 }
